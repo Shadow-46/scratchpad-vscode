@@ -1,0 +1,89 @@
+{
+  "name": "scratchpad",
+  "displayName": "Scratchpad",
+  "description": "Centralized handwritten notes sync for VS Code",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "scratchpad.linkLatestNote",
+        "title": "Scratchpad: Link Latest Note to Current File"
+      },
+      {
+        "command": "scratchpad.linkSelectedNote",
+        "title": "Scratchpad: Link Selected Note"
+      },
+      {
+        "command": "scratchpad.unlinkNote",
+        "title": "Scratchpad: Unlink Note"
+      },
+      {
+        "command": "scratchpad.refreshNotes",
+        "title": "Scratchpad: Refresh Notes"
+      },
+      {
+        "command": "scratchpad.openNotesFolder",
+        "title": "Scratchpad: Open Notes Folder"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "scratchpad",
+          "title": "Scratchpad",
+          "icon": "$(notebook)"
+        }
+      ]
+    },
+    "views": {
+      "scratchpad": [
+        {
+          "type": "webview",
+          "id": "scratchpad.notesView",
+          "name": "Notes"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Scratchpad",
+      "properties": {
+        "scratchpad.inboxPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to Google Drive inbox folder (e.g., ~/GoogleDrive/ScratchpadInbox/)"
+        },
+        "scratchpad.repositoryPath": {
+          "type": "string",
+          "default": "~/.scratchpad",
+          "description": "Path to central scratchpad repository"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.x",
+    "@typescript-eslint/parser": "^6.x",
+    "eslint": "^8.x",
+    "typescript": "^5.3.0"
+  }
+}
